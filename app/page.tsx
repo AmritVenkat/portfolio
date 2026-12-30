@@ -4,11 +4,14 @@ import type { CSSProperties, ReactNode } from "react";
 import { LocalTime } from "@/components/local-time";
 import { ProjectCard } from "@/components/project-card";
 import { Tags } from "@/components/tags";
+import { blog, posts } from "@/data/posts";
 import { projects } from "@/data/projects";
 import { profiles, site, skills } from "@/data/site";
 
 // The Resume button appears once public/resume.pdf exists.
 const hasResume = existsSync(join(process.cwd(), "public/resume.pdf"));
+
+const postDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 const button =
   "inline-flex min-h-11 items-center rounded-xl border px-4 font-mono text-sm transition-colors";
@@ -27,7 +30,7 @@ export default function Home() {
 
       <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 font-mono">
         <nav aria-label="Main" className="flex">
-          {["projects", "skills", "contact"].map((label) => (
+          {["projects", "blog", "skills", "contact"].map((label) => (
             <a
               key={label}
               href={`#${label}`}
@@ -90,6 +93,32 @@ export default function Home() {
               <ProjectCard key={project.name} project={project} />
             ))}
           </div>
+        </Section>
+
+        <Section id="blog">
+          <ul className="border-b border-line">
+            {posts.map(({ title, date, href }) => (
+              <li key={href} className="border-t border-line">
+                <a
+                  href={href}
+                  className="group flex flex-col gap-x-8 gap-y-1 py-4 sm:flex-row sm:items-baseline sm:justify-between"
+                >
+                  <span className="text-pretty text-lg font-medium transition-colors group-hover:text-accent">
+                    {title}
+                  </span>
+                  <time dateTime={date} className="shrink-0 font-mono text-[13px] text-dim">
+                    {postDate.format(new Date(date))}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={blog}
+            className="mt-3 inline-flex min-h-11 items-center font-mono text-sm text-soft underline decoration-accent underline-offset-4 hover:text-ink"
+          >
+            all posts on Medium
+          </a>
         </Section>
 
         <Section id="skills">

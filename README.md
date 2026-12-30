@@ -14,6 +14,7 @@ Open http://localhost:3000.
 ## Edit it
 
 - **Projects:** `data/projects.ts`. Add an object to the array. Order in the file is order on the page. Set `repo` to show a repository link, `featured` for a full-width card, and `drawing` to use a drawing from `components/drawings.tsx`.
+- **Blog posts:** `data/posts.ts`. Add each new Medium post at the top.
 - **Profile, links and skills:** `data/site.ts`.
 - **Resume:** put the PDF at `public/resume.pdf`. The Resume button appears on the next build once it is there.
 - **Colours:** the `@theme` block in `app/globals.css`.
