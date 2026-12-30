@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #0b0a0c;
+  --color-raised: #161418;
+  --color-line: #2a272d;
+  --color-ink: #f4f1f4;
+  --color-soft: #aaa3ad;
+  --color-dim: #8a838e;
+  --color-accent: #ff8a70;
+}
+
+@theme inline {
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: 2rem;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .rise {
+    animation: rise 0.5s ease-out both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* Project drawings */
+.drawing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing text {
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.d-text {
+  fill: var(--color-soft);
+}
+.d-on-solid {
+  fill: var(--color-ground);
+  font-weight: 600;
+}
+.d-solid {
+  fill: var(--color-accent);
+}
+.d-box {
+  fill: var(--color-raised);
+  stroke: #57515c;
+  stroke-width: 1.5;
+}
+.d-line {
+  stroke: #77707c;
+  stroke-width: 2;
+}
+.d-thick {
+  stroke: var(--color-accent);
+  stroke-width: 4;
+}
+.d-dash {
+  stroke-dasharray: 7 8;
+}
